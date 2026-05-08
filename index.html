@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Papoy's Cafe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --espresso: #221209;
+    --roast: #2e1a0e;
+    --bark: #4d3020;
+    --caramel: #bf7b3c;
+    --cream: #f7ece0;
+    --ivory: #fdf7f0;
+    --muted: #b89880;
+    --text-light: #ecddd0;
+    --gold: #d4a054;
+    --warm-glow: rgba(191,123,60,0.07);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--espresso);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 3rem;
+    transition: background 0.4s, backdrop-filter 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(26, 15, 10, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200, 121, 58, 0.15);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    color: var(--cream);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--cream); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1800&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    transform: scale(1.08);
+    transition: transform 0.1s linear;
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom,
+      rgba(34,18,9,0.6) 0%,
+      rgba(34,18,9,0.3) 40%,
+      rgba(34,18,9,0.82) 100%);
+  }
+  .hero-content {
+    position: relative;
+    text-align: center;
+    padding: 0 1.5rem;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 1.2s 0.3s forwards;
+  }
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--caramel);
+    margin-bottom: 1.2rem;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 9vw, 7.5rem);
+    font-weight: 300;
+    line-height: 0.95;
+    color: var(--ivory);
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.01em;
+  }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    font-size: 0.9rem;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    color: var(--text-light);
+    max-width: 420px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.8;
+  }
+  .btn {
+    display: inline-block;
+    padding: 0.85rem 2.5rem;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--caramel);
+    color: var(--cream);
+    background: transparent;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+  }
+  .btn:hover { background: var(--caramel); color: var(--espresso); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeIn 1s 1.5s forwards;
+  }
+  .hero-scroll span {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: var(--caramel);
+    animation: scrollPulse 2s infinite;
+  }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 6rem 3rem; }
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--caramel);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--ivory);
+    margin-bottom: 1rem;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  /* ── MENU ── */
+  .menu { background: var(--roast); position: relative; }
+  .menu::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(191,123,60,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .menu-header { text-align: center; margin-bottom: 4rem; }
+  .menu-sub {
+    font-size: 0.9rem;
+    color: var(--muted);
+    font-weight: 300;
+    letter-spacing: 0.05em;
+  }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5px;
+    max-width: 1100px;
+    margin: 0 auto;
+    background: rgba(200, 121, 58, 0.12);
+  }
+  .menu-card {
+    background: var(--roast);
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.35s;
+  }
+  .menu-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--caramel);
+    transition: height 0.4s ease;
+  }
+  .menu-card:hover { background: var(--bark); }
+  .menu-card:hover::before { height: 100%; }
+  .menu-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .menu-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--ivory);
+    margin-bottom: 0.5rem;
+  }
+  .menu-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.7;
+    letter-spacing: 0.03em;
+  }
+  .menu-price {
+    margin-top: 1.2rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--caramel);
+    text-transform: uppercase;
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 7rem 3rem;
+  }
+  .about-img-wrap {
+    position: relative;
+  }
+  .about-img-wrap img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    filter: sepia(0.2) brightness(0.85);
+  }
+  .about-badge {
+    position: absolute;
+    bottom: -2rem;
+    right: -2rem;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: var(--caramel);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .about-badge-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--espresso);
+    line-height: 1;
+  }
+  .about-badge-text {
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--espresso);
+    font-weight: 500;
+  }
+  .about-perks {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .perk {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(200,121,58,0.12);
+  }
+  .perk:last-child { border-bottom: none; }
+  .perk-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--caramel);
+    line-height: 1;
+    min-width: 2rem;
+    opacity: 0.5;
+  }
+  .perk-title {
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ivory);
+    margin-bottom: 0.3rem;
+  }
+  .perk-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  /* ── REVIEWS ── */
+  .reviews { background: var(--roast); text-align: center; position: relative; }
+  .reviews::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 100%, rgba(191,123,60,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .reviews-header { margin-bottom: 4rem; }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .review-card {
+    background: var(--espresso);
+    padding: 2.5rem 2rem;
+    text-align: left;
+    border: 1px solid rgba(200, 121, 58, 0.1);
+    transition: border-color 0.3s;
+  }
+  .review-card:hover { border-color: rgba(200, 121, 58, 0.4); }
+  .review-stars {
+    color: var(--gold);
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.2rem;
+  }
+  .review-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.7;
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+  }
+  .review-author {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--caramel);
+  }
+
+  /* ── CONTACT ── */
+  .contact-wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .contact-info { }
+  .contact-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.2rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid rgba(200, 121, 58, 0.12);
+  }
+  .contact-detail:first-child { border-top: 1px solid rgba(200, 121, 58, 0.12); }
+  .contact-icon {
+    font-size: 1.2rem;
+    color: var(--caramel);
+    margin-top: 0.15rem;
+  }
+  .contact-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--caramel);
+    margin-bottom: 0.3rem;
+  }
+  .contact-value {
+    font-size: 1rem;
+    color: var(--cream);
+    font-weight: 300;
+  }
+  .contact-img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    filter: sepia(0.25) brightness(0.75);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--espresso);
+    border-top: 1px solid rgba(200, 121, 58, 0.15);
+    padding: 2.5rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cream);
+  }
+  .footer-copy {
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 1; transform: scaleY(1); transform-origin: top; }
+    50% { opacity: 0.4; transform: scaleY(0.5); transform-origin: top; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .about { grid-template-columns: 1fr; gap: 3rem; padding: 4rem 1.5rem; }
+    .about-badge { right: 1rem; }
+    .contact-wrap { grid-template-columns: 1fr; gap: 2rem; }
+    .contact-img { height: 260px; }
+    footer { flex-direction: column; text-align: center; padding: 2rem 1.5rem; }
+    .gallery-strip { height: 180px; }
+    .hero-title { font-size: clamp(3rem, 13vw, 5rem); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">Papoy's Cafe</a>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Est. 2024 &nbsp;·&nbsp; Crafted with Passion</p>
+    <h1 class="hero-title">More than<br>just <em>coffee</em></h1>
+    <p class="hero-sub">Your neighborhood café — warm drinks, good food, and a place that always feels like home.</p>
+    <a href="#menu" class="btn">Explore Our Menu</a>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="menu-header reveal">
+    <p class="section-label">Our Offerings</p>
+    <h2 class="section-title">Popular <em>Drinks</em></h2>
+    <p class="menu-sub">Carefully crafted with quality ingredients and a whole lot of passion.</p>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card reveal">
+      <span class="menu-icon">☕</span>
+      <div class="menu-name">Caramel Macchiato</div>
+      <div class="menu-desc">Rich espresso layered with velvety milk and a smooth, buttery caramel drizzle.</div>
+      <div class="menu-price">Signature</div>
+    </div>
+    <div class="menu-card reveal">
+      <span class="menu-icon">🧊</span>
+      <div class="menu-name">Iced Spanish Latte</div>
+      <div class="menu-desc">Bold espresso meets sweetened condensed milk over a generous bed of ice. Sweet, creamy, refreshing.</div>
+      <div class="menu-price">Fan Favorite</div>
+    </div>
+    <div class="menu-card reveal">
+      <span class="menu-icon">🍫</span>
+      <div class="menu-name">Mocha Latte</div>
+      <div class="menu-desc">The perfect union of deep chocolate and freshly pulled espresso in every sip.</div>
+      <div class="menu-price">Classic</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<div id="about">
+  <div class="about">
+    <div class="about-img-wrap reveal">
+      <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?q=80&w=900&auto=format&fit=crop" alt="Papoy's Cafe interior" />
+      <div class="about-badge">
+        <span class="about-badge-num">100%</span>
+        <span class="about-badge-text">Quality<br>Beans</span>
+      </div>
+    </div>
+    <div class="reveal">
+      <p class="section-label">Why We're Different</p>
+      <h2 class="section-title">A café made with<br><em>love & warmth</em></h2>
+      <p style="font-size:0.9rem; color:var(--muted); font-weight:300; line-height:1.8; margin-top:1rem;">
+        Papoy's Cafe was born from a simple idea — that a great cup of coffee should come with an even better atmosphere. A cozy corner where every guest feels welcome, every time.
+      </p>
+      <div class="about-perks">
+        <div class="perk">
+          <div class="perk-num">01</div>
+          <div>
+            <div class="perk-title">🛋 Cozy Atmosphere</div>
+            <div class="perk-desc">Comfortable seating, warm lighting, and a relaxing vibe that feels like a second home.</div>
+          </div>
+        </div>
+        <div class="perk">
+          <div class="perk-num">02</div>
+          <div>
+            <div class="perk-title">🌟 Quality Every Day</div>
+            <div class="perk-desc">Every drink is freshly prepared with hand-selected ingredients and genuine care.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="reviews-header reveal">
+    <p class="section-label">Testimonials</p>
+    <h2 class="section-title">What Guests <em>Say</em></h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"One of the best cafés I've visited. The atmosphere is super relaxing and the coffee is exceptional."</div>
+      <div class="review-author">— Local Customer</div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"The coffee tastes amazing and the place feels genuinely premium. I come here every week now."</div>
+      <div class="review-author">— Student Visitor</div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"The perfect place to unwind with quality drinks. Papoy's Cafe just gets it."</div>
+      <div class="review-author">— Coffee Lover</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="reveal">
+      <p class="section-label">Find Us</p>
+      <h2 class="section-title">Visit <em>Papoy's Cafe</em></h2>
+      <div style="margin-top: 2.5rem;">
+        <div class="contact-detail">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Location</div>
+            <div class="contact-value">Your Location Here</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">☎</div>
+          <div>
+            <div class="contact-label">Phone</div>
+            <div class="contact-value">0912 345 6789</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <div class="contact-label">Hours</div>
+            <div class="contact-value">Mon – Sun &nbsp;·&nbsp; 7am – 10pm</div>
+          </div>
+        </div>
+      </div>
+      <a href="tel:09123456789" class="btn" style="margin-top:2.5rem; display:inline-block;">Call Now</a>
+    </div>
+    <div class="reveal">
+      <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=900&auto=format&fit=crop" alt="Papoy's Cafe" class="contact-img" />
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Papoy's Cafe</div>
+  <div class="footer-copy">© 2026 Papoy's Cafe — Crafted with love.</div>
+</footer>
+
+<script>
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Parallax hero bg
+  const heroBg = document.getElementById('heroBg');
+  window.addEventListener('scroll', () => {
+    heroBg.style.transform = `scale(1.08) translateY(${window.scrollY * 0.18}px)`;
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
